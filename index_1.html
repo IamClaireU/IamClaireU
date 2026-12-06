@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>soorim workfolio</title>
+<meta name="description" content="여행·패션·농식품 플랫폼에서 새 사업의 매출을 만들어온 이커머스 채널 매니저 유수림의 워크폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/*
+VOICE  : 깔끔한 강의 슬라이드 템플릿처럼, 흑백 + 핑크
+IDEA   : 끊기지 않는 한 장의 랜딩페이지, 챕터마다 배경색이 바뀌며 호흡을 만든다
+PICTURE: 굵은 그로테스크 + 아웃라인 숫자 + 얇은 원, 흰 챕터에만 #FFC0CB 빛
+COLOUR : 오프화이트 #FBFBFA, 핑크 틴트 #FFF3F5, 잉크 #121212, 핑크 #FFC0CB, 로즈 #D6336C
+LAYOUT : 본문 최대 1100px, 챕터 간 넉넉한 여백, 900px 이하 1단
+*/
+:root{
+  --bg:#FBFBFA; --tint:#FFF3F5; --gray:#F3F3F0; --ink:#121212; --sub:#5C5C5C; --line:#DADAD6;
+  --pink:#FFC0CB; --rose:#D6336C;
+  --display:'Inter Tight','Noto Sans KR',Arial,sans-serif;
+  --pad:max(24px, calc((100% - 1100px) / 2));
+  --gap:clamp(96px,12vw,170px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',Arial,sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:clip}
+main{overflow:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p,h1,h2,h3,h4,h5,ul{margin:0}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(251,251,250,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 var(--pad)}
+.logo{flex:none;font:800 13px/1 var(--display);letter-spacing:.08em;border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:26px;font-size:14px;font-weight:500;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;color:var(--sub);white-space:nowrap;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* sections */
+.sec{position:relative;padding:var(--gap) var(--pad)}
+.sec>*{position:relative;z-index:1}
+.sec.tint{background:var(--tint)}
+.sec.gray{background:var(--gray)}
+.sec.dark{background:var(--ink);color:#fff}
+.sec.tight{padding-top:calc(var(--gap) * .6);padding-bottom:calc(var(--gap) * .6)}
+.glow{position:absolute;z-index:0!important;border-radius:50%;filter:blur(70px);pointer-events:none;background:radial-gradient(circle,var(--pink) 0%,rgba(255,192,203,.5) 45%,rgba(255,192,203,0) 72%)}
+.g-r{width:560px;height:460px;right:-220px}
+.g-l{width:520px;height:420px;left:-220px}
+
+/* chapter header */
+.chapter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;padding-bottom:clamp(28px,4vw,40px);margin-bottom:clamp(48px,7vw,96px);border-bottom:1.5px solid currentColor}
+.chapter .no{font:300 clamp(80px,13vw,170px)/.8 var(--display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.dark .chapter .no{-webkit-text-stroke-color:#fff}
+.chapter .en{font:700 12px/1 var(--display);letter-spacing:.2em;color:var(--sub);text-transform:uppercase}
+.chapter h2{font:900 clamp(34px,5vw,58px)/1.1 'Noto Sans KR',sans-serif;letter-spacing:-.03em;margin-top:12px}
+.chapter p{font-size:clamp(15px,1.5vw,17px);color:var(--sub);margin-top:14px;max-width:620px}
+.dark .chapter .en,.dark .chapter p{color:#A9A9A5}
+.lbl{font:700 11px/1 var(--display);letter-spacing:.16em;color:var(--sub);text-transform:uppercase}
+.spark{display:inline-block;font-weight:300;font-size:.42em;vertical-align:super;margin-left:.15em;color:#A0A09C}
+
+/* hero */
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:var(--gap)}
+.hero-top{display:flex;justify-content:space-between;gap:16px;font-size:13px;color:var(--sub);padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
+.hero-top b{color:var(--ink)}
+.hero-top .yr{font:600 18px/1 var(--display);color:var(--ink)}
+.hl{display:flex;align-items:center;gap:clamp(8px,1.6vw,20px);padding:clamp(10px,1.6vw,18px) 0;border-bottom:1.5px solid var(--ink);font:900 clamp(40px,9vw,112px)/.95 var(--display);letter-spacing:-.04em}
+.hl .out{color:transparent;-webkit-text-stroke:1.5px var(--ink);font-weight:400;letter-spacing:-.02em}
+.ring{flex:none;width:.78em;height:.78em;border:1.5px solid var(--ink);border-radius:50%}
+.ring+.ring{margin-left:-.32em}
+.hl .push{margin-left:auto}
+.hook{font:800 clamp(24px,3.2vw,38px)/1.4 'Noto Sans KR',sans-serif;letter-spacing:-.02em;margin-top:clamp(40px,6vw,72px)}
+.hook em{font-style:normal;background:linear-gradient(transparent 60%,var(--pink) 60%)}
+.hook-sub{font-size:clamp(15px,1.5vw,17px);color:var(--sub);margin-top:16px;max-width:760px}
+.hi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(48px,6vw,80px);border-top:1.5px solid var(--ink)}
+.hi>div{padding:24px 22px 0 0}
+.hi>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.hi small{font:600 12px/1 var(--display);letter-spacing:.1em;color:var(--sub)}
+.hi h4{font-size:17px;font-weight:800;margin:10px 0 8px;line-height:1.45}
+.hi p{font-size:14px;color:var(--sub)}
+.hi b{color:var(--ink)}
+
+/* contents */
+.con,.tents{font:400 clamp(56px,9vw,112px)/.9 var(--display);letter-spacing:-.04em}
+.tents{text-align:right;margin-top:clamp(18px,3vw,30px)}
+.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px;margin-top:clamp(24px,3vw,36px)}
+.toc a{display:grid;grid-template-columns:auto 34px minmax(0,1fr);align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.toc a:hover h4{color:var(--rose)}
+.toc .n{font:600 22px/1 var(--display)}
+.toc .dash{border-top:1px solid var(--ink);transform:translateY(-6px)}
+.toc h4{font-size:16px;font-weight:800}
+.toc p{font-size:13px;color:var(--sub);margin-top:4px}
+
+/* strengths */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,88px)}
+.summary{font-size:clamp(18px,1.8vw,21px);font-weight:700;line-height:1.75;margin-top:14px}
+.summary b{background:linear-gradient(transparent 58%,var(--pink) 58%)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13px;border:1.2px solid var(--ink);border-radius:999px;padding:7px 14px;background:var(--bg)}
+.chip.ai{background:var(--pink);border-color:var(--pink);font-weight:700}
+.chip.soft{border-color:var(--line);background:var(--gray)}
+.block+.block{margin-top:40px}
+.str{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:26px 0;border-top:1px solid var(--line)}
+.str:first-child{border-top:1.5px solid var(--ink)}
+.str .n{font:300 30px/1 var(--display);font-style:italic;color:#A0A09C}
+.str h4{font-size:19px;font-weight:800;line-height:1.45}
+.str p{font-size:15px;color:var(--sub);margin-top:8px}
+.str .go{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--rose)}
+
+/* experience */
+.exp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);padding:clamp(40px,5vw,64px) 0;border-top:1.5px solid var(--ink)}
+.exp:first-of-type{padding-top:0;border-top:0}
+.exp .co small{display:block;font:600 12px/1 var(--display);letter-spacing:.1em;color:var(--sub)}
+.exp .co h3{font-size:clamp(22px,2.4vw,28px);font-weight:900;margin:12px 0 4px;letter-spacing:-.02em}
+.exp .co .role{font-size:15px;font-weight:700}
+.exp .co .ctx{font-size:14.5px;color:var(--sub);margin-top:14px}
+.tag{display:inline-block;margin-top:14px;font:700 11px/1 var(--display);letter-spacing:.08em;background:var(--ink);color:#fff;border-radius:999px;padding:6px 11px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.area{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px}
+.area h4{font-size:16px;font-weight:800}
+.area ul{list-style:none;padding:0;margin-top:10px;display:grid;gap:8px}
+.area li{font-size:14px;color:var(--sub);padding-left:14px;position:relative}
+.area li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:1.5px;background:var(--rose)}
+.area li b{color:var(--ink)}
+.area .go{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--rose)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #3A3A38}
+.num{padding:clamp(28px,4vw,44px) 28px clamp(28px,4vw,44px) 0;border-bottom:1px solid #3A3A38}
+.num b{display:block;font:800 clamp(42px,5.2vw,64px)/1 var(--display);letter-spacing:-.03em;white-space:nowrap;color:#fff}
+.num b.p{color:var(--pink)}
+.num b small{font-family:'Noto Sans KR',sans-serif;font-size:.55em;font-weight:900}
+.num h4{font-size:15px;font-weight:700;margin-top:16px}
+.num p{font-size:13.5px;color:#A9A9A5;margin-top:4px;max-width:300px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.proj.flip .txt{order:2}
+.pnum{font:800 clamp(34px,4.4vw,52px)/1 var(--display);letter-spacing:-.03em}
+.pnum .out{color:transparent;-webkit-text-stroke:1.2px var(--ink);font-weight:400}
+.pco{font-size:13px;font-weight:700;color:var(--rose);margin-top:14px}
+.ptitle{font-size:clamp(20px,2vw,24px);font-weight:900;margin:6px 0 14px;line-height:1.4;letter-spacing:-.01em}
+.lead{font-size:15.5px;color:var(--sub);padding-bottom:22px;border-bottom:1.5px solid var(--ink)}
+.dl{margin-top:20px;display:grid;gap:14px;font-size:15px}
+.dl .k{display:inline-block;font:800 10px/1 var(--display);letter-spacing:.12em;border:1.2px solid var(--ink);border-radius:999px;padding:5px 10px;margin-right:8px;vertical-align:2px}
+.dl .res{font-weight:700}
+.dl .res .k{background:var(--pink);border-color:var(--pink)}
+.shots{display:grid;gap:14px;align-items:end}
+.shots.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{width:100%}
+.cap{font-size:13px;color:var(--sub);margin-top:8px}
+.cap b{color:var(--ink)}
+.markets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(28px,4vw,48px)}
+.mk h4{font-size:16px;font-weight:800;margin:16px 0 6px}
+.mk p{font-size:14px;color:var(--sub)}
+.mk a{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--rose)}
+.head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px}
+.head-row .note{max-width:440px;font-size:15px;color:var(--sub)}
+.statcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px)}
+.statcard .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.statcard .row:last-of-type{border-bottom:0}
+.statcard .row div small{display:block;font-size:12px;color:var(--sub);font-weight:700}
+.statcard .row h5{font-size:16px;font-weight:800;margin-top:2px}
+.statcard .row b{font:800 clamp(30px,3.4vw,40px)/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.statcard .row b.p{background:linear-gradient(transparent 60%,var(--pink) 60%)}
+.statcard .row b small{font-family:'Noto Sans KR',sans-serif;font-size:.55em;font-weight:900}
+.statcard .src{font-size:12px;color:var(--sub);margin-top:6px}
+
+.side{display:grid;gap:14px;align-items:start}
+.side.c2{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.side .statcard{padding:clamp(16px,2vw,24px)}
+.side .statcard .row b{font-size:clamp(24px,2.6vw,32px)}
+.ext{display:inline-block;margin-top:18px;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--rose)}
+
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.tools p{font-size:15px;margin-top:12px}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:end}
+.thanks{font:800 clamp(44px,6.4vw,80px)/1 var(--display);letter-spacing:-.03em}
+.contact-list{display:grid;border-top:1.5px solid var(--ink)}
+.contact-list a,.contact-list div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:16px;font-weight:500}
+.contact-list span{font:700 11px/1.9 var(--display);letter-spacing:.14em;color:var(--sub)}
+.contact-list a:hover{color:var(--rose)}
+footer{padding:22px var(--pad) 36px;display:flex;justify-content:space-between;gap:12px;font:600 11px/1 var(--display);letter-spacing:.2em;color:#A0A09C;border-top:1px solid var(--line)}
+
+@media (max-width:900px){
+  .two,.proj,.contact-grid,.exp{grid-template-columns:minmax(0,1fr)}
+  .proj.flip .txt{order:0}
+  .markets{grid-template-columns:minmax(0,1fr)}
+  .hi{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hi>div:nth-child(3){padding-left:0;border-left:0}
+  .hi>div:nth-child(n+3){margin-top:12px;border-top:1px solid var(--line)}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  :root{--pad:20px;--gap:88px}
+  .top-in{height:56px}
+  .nav{gap:18px;font-size:13px}
+  .hero-top{flex-direction:column;gap:6px}
+  .hero-top .yr{display:none}
+  .hl .ring{display:none}
+  .hl .out{-webkit-text-stroke:1.2px var(--ink)}
+  .hi{grid-template-columns:minmax(0,1fr)}
+  .hi>div,.hi>div+div{padding:20px 0;border-left:0;margin-top:0}
+  .hi>div+div{border-top:1px solid var(--line)}
+  .chapter{grid-template-columns:minmax(0,1fr);gap:8px}
+  .chapter .no{font-size:72px}
+  .toc{grid-template-columns:minmax(0,1fr)}
+  .toc a{grid-template-columns:auto 20px minmax(0,1fr)}
+  .areas{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:minmax(0,1fr)}
+  .num{padding:28px 0}
+  .tools{grid-template-columns:minmax(0,1fr);gap:24px}
+  .shots.c2{gap:10px}
+  .side.c2{grid-template-columns:minmax(0,1fr)}
+  .side.c2>.shot{width:78%;margin:0 auto}
+  .contact-list a,.contact-list div{grid-template-columns:84px minmax(0,1fr);font-size:15px}
+  .glow{filter:blur(50px)}
+  .g-r,.g-l{width:320px;height:280px}
+  .g-r{right:-140px}.g-l{left:-140px}
+  footer span+span{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <a class="logo" href="#top">SOORIM YU</a>
+  <nav class="nav" aria-label="섹션 이동">
+    <a href="#strengths">나의 강점</a><a href="#experience">업무 경험</a><a href="#numbers">핵심 숫자</a><a href="#projects">프로젝트</a><a href="#contact">연락처</a>
+  </nav>
+</div></header>
+
+<main>
+
+<!-- COVER -->
+<section id="top" class="sec hero">
+  <span class="glow g-r" style="top:45%"></span><span class="glow g-l" style="top:-120px;opacity:.6"></span>
+  <div class="hero-top"><p>여행 · 패션 · 농식품 플랫폼에서 새 사업의 매출을 만들어온 <b>이커머스 채널 매니저</b></p><span class="yr">2026</span></div>
+  <h1 class="hl">WORK<span class="ring push"></span><span class="ring"></span><span class="ring" style="margin-left:.4em"></span></h1>
+  <div class="hl"><span class="ring"></span><span class="out">FOLIO</span><span class="push">SOORIM</span></div>
+  <p class="hook">업종이 바뀌어도<br><em>매출을 만드는 방식</em>은 같았습니다.</p>
+  <p class="hook-sub">여행·패션·농식품 플랫폼에서 '무엇을 팔지', '어떻게 팔지', '다음엔 어떻게 더 팔지'에 데이터로 답하며 새 사업의 매출을 만들어온 이커머스 채널 매니저, 유수림입니다.</p>
+  <div class="hi">
+    <div><small>SEARCH DATA</small><h4>검색 데이터 → 새 수요</h4><p>국내사업부 최초 펫 동반 기획전, 전환율 1.5% → 3.8%(<b>2.5배</b>)</p></div>
+    <div><small>REVIEW DATA</small><h4>리뷰 데이터 → 새 상품</h4><p>4인 가족·연박 패키지로 판매 0원 리조트를 <b>1.2억 원</b>으로</p></div>
+    <div><small>SALES DATA</small><h4>판매 데이터 → 재고·가격</h4><p>재고 사입과 경쟁사 매진일 가격 조정으로 최대 <b>30% 마진</b> (진행 중)</p></div>
+    <div><small>GLOBAL</small><h4>유럽 고객 이해</h4><p>EU 시장 리서치와 메타 광고 소재 A/B 테스트 CTR <b>18.26%</b>, 체코 교환학생</p></div>
+  </div>
+</section>
+
+<!-- CONTENTS -->
+<section class="sec gray tight" aria-label="목차">
+  <div class="con">con</div>
+  <div class="toc">
+    <a href="#strengths"><span class="n">01</span><span class="dash"></span><div><h4>나의 강점</h4><p>데이터로 수요를 찾고, 팔고, 다음을 개선하는 방식</p></div></a>
+    <a href="#experience"><span class="n">02</span><span class="dash"></span><div><h4>업무 경험</h4><p>마이리얼트립 · 트릿지 · 신상마켓 · 1년 7개월</p></div></a>
+    <a href="#numbers"><span class="n">03</span><span class="dash"></span><div><h4>핵심 숫자</h4><p>여섯 개의 숫자로 보는 성과</p></div></a>
+    <a href="#projects"><span class="n">04</span><span class="dash"></span><div><h4>프로젝트</h4><p>이력서 한 줄 뒤의 배경·실행·결과</p></div></a>
+  </div>
+  <div class="tents">tents<span class="spark">✦</span></div>
+</section>
+
+<!-- 01 STRENGTHS -->
+<section id="strengths" class="sec">
+  <span class="glow g-r" style="top:8%"></span>
+  <div class="chapter"><span class="no">01</span><div><p class="en">Strengths</p><h2>나의 강점</h2><p>검색·리뷰·판매 데이터에서 수요를 먼저 찾아, 상품·가격·프로모션으로 0 to 1을 만듭니다.</p></div></div>
+  <div class="two">
+    <div>
+      <div class="block"><p class="lbl">Summary</p>
+        <p class="summary">새 사업과 새 시장을 맡을 때마다 <b>데이터에서 수요를 먼저 찾고</b>, 상품·가격·프로모션으로 매출을 만들고, 성과를 측정해 다음 캠페인을 개선해 왔습니다.</p></div>
+      <div class="block"><p class="lbl">Hard skills</p>
+        <div class="chips"><span class="chip">검색·리뷰 데이터 기반 상품 기획</span><span class="chip">시장·경쟁사 분석</span><span class="chip">딜·쿠폰 프로모션 설계</span><span class="chip">가격·재고·마진 관리</span><span class="chip">판매 데이터 분석 (Excel · Tableau)</span><span class="chip">광고 소재 A/B 테스트·효율 분석 (Meta)</span><span class="chip">상세 콘텐츠 기획 (Figma)</span><span class="chip ai">AI 업무 자동화 (Claude Code · App Script)</span><span class="chip">비즈니스 영어 (TOEIC 925)</span></div></div>
+      <div class="block"><p class="lbl">Soft skills</p>
+        <div class="chips"><span class="chip soft">가설 기반 문제 해결</span><span class="chip soft">0 to 1 실행력</span><span class="chip soft">파트너 협상·관계 구축</span><span class="chip soft">유관 부서·에이전시 협업</span><span class="chip soft">글로벌 커뮤니케이션</span></div></div>
+    </div>
+    <div>
+      <div class="str"><span class="n">1</span><div><h4>검색 데이터에서 새 수요를 찾습니다</h4><p>검색 트렌드에서 펫 동반 수요를 찾아 국내사업부 최초 테마 기획전을 런칭했고, 전환율이 1.5%에서 3.8%로 2.5배 올랐습니다. 펫 브랜드와 바터 제휴로 추가 마케팅 비용 없이 진행했습니다.</p><a class="go" href="#p1">Project 01 보기 →</a></div></div>
+      <div class="str"><span class="n">2</span><div><h4>리뷰에서 새 상품을 만듭니다</h4><p>리뷰에서 4인 가족·연박 수요를 발견해 패키지·연박 혜택 상품을 기획했고, 판매 0원이던 리조트에서 확정 거래액 1.2억 원을 만들었습니다.</p><a class="go" href="#p2">Project 02 보기 →</a></div></div>
+      <div class="str"><span class="n">3</span><div><h4>판매 데이터로 재고와 가격을 정합니다</h4><p>수요를 예측해 객실 재고를 사입하고 경쟁사 매진일에 맞춰 판매가를 조정해 최대 30% 마진을 확보하고 있습니다. 5성급 호텔 프로모션은 쿠폰 자동 적용으로 구매 단계를 줄여 주문을 57% 늘렸습니다.</p><a class="go" href="#p3">Project 03 · 04 보기 →</a></div></div>
+      <div class="str"><span class="n">4</span><div><h4>측정을 자동화해 다음 캠페인을 더 빨리 개선합니다</h4><p>프로모션 성과 리포트 웹앱을 직접 만들어 분석 시간을 2시간에서 10분으로, 주 15시간 이상 줄였고, 회고 결과를 다음 프로모션에 바로 반영했습니다.</p><a class="go" href="#p7">Project 07 보기 →</a></div></div>
+      <div class="str"><span class="n">5</span><div><h4>해외 고객을 직접 겪어봤습니다</h4><p>신상마켓에서 EU 시장 리서치와 메타 광고 소재 A/B 테스트(CTR 18.26%), 인도 구매 장벽 진단을 했고, 체코 교환학생으로 유럽 소비자를 직접 경험했습니다.</p><a class="go" href="#p8">Project 08 보기 →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EXPERIENCE -->
+<section id="experience" class="sec tint">
+  <div class="chapter"><span class="no">02</span><div><p class="en">Experience · 1 year 7 months</p><h2>업무 경험</h2><p>여행·패션·농식품 플랫폼에서 새 사업과 새 시장을 맡아, 시장·고객·상품부터 가격·프로모션·채널, 측정·회고까지 매출이 만들어지는 전 과정을 경험했습니다.</p></div></div>
+
+  <div class="exp">
+    <div class="co"><small>2025.12 – 재직 중 · 1년</small><h3>마이리얼트립</h3><p class="role">사업개발 매니저 (stay실)</p><p class="ctx">해외여행 중심 플랫폼의 신사업인 국내숙소에서 담당 권역을 맡아, 성장 전략 수립부터 상품 기획·가격·프로모션 운영, 성과 측정까지 한 채널의 매출 성장을 책임지고 있습니다.</p><span class="tag">정규직</span></div>
+    <div class="areas">
+      <div class="area"><h4>권역 성장 전략 수립</h4><ul><li>권역별 판매·공급 데이터를 비교해 수요 대비 공급이 부족한 지역부터 직계약 파트너 확보</li><li>권역 매출 전년 대비 <b>수도권 +328%, 충청 +598%</b> (2026년 3분기 누적)</li></ul></div>
+      <div class="area"><h4>수요 데이터 기반 상품 기획</h4><ul><li>검색 트렌드로 국내사업부 최초 펫 동반 기획전 런칭, 전환율 1.5% → 3.8% (<b>2.5배</b>)</li><li>리뷰에서 찾은 4인 가족·연박 패키지로 판매 0원 리조트 확정 거래액 <b>1.2억 원</b></li></ul><a class="go" href="#p1">Project 01 · 02 →</a></div>
+      <div class="area"><h4>가격·프로모션·판매 채널 운영</h4><ul><li>5성급 호텔 쿠폰 스킴·소재 재구성, 주문 <b>+57%</b>, 상위 객실 구매 증가로 ADR <b>+18%</b></li><li>재고 사입과 경쟁사 매진일 가격 조정, 최대 <b>30% 마진</b> (진행 중)</li><li>첫 인플루언서 공동구매 확정 거래액 <b>1억 6,401만 원</b> (GMV 목표 대비 458.8%), 앵콜 진행</li><li>'북캉스' 콘셉트 프로모션 단기 매출 <b>7,000만 원</b>, 공식 콘텐츠 조회 17만 회</li></ul><a class="go" href="#p3">Project 03 – 06 →</a></div>
+      <div class="area"><h4>성과 측정 및 운영 자동화</h4><ul><li>성과 리포트 웹앱(Node.js·Redash API), 분석 <b>2시간 → 10분</b>, 주 15시간 이상 절감</li><li>경쟁사 가격·상품 모니터링을 채널 API 연동으로 자동화</li></ul><a class="go" href="#p7">Project 07 →</a></div>
+    </div>
+  </div>
+
+  <div class="exp">
+    <div class="co"><small>2025.07 – 2025.10 · 4개월</small><h3>트릿지</h3><p class="role">Business Development Representative</p><p class="ctx">글로벌 농식품 무역 데이터 플랫폼의 국내 고객 확대를 맡아, 고객 데이터 분석부터 고객군별 맞춤 콘텐츠, 구매 전환과 마케팅 자동화까지 데이터를 매출로 연결했습니다.</p><span class="tag">인턴</span></div>
+    <div class="areas">
+      <div class="area"><h4>고객 데이터 분석·타깃 정의</h4><ul><li>Tableau로 업종·규모별 고객군을 분석해 원료 회사·식품 제조사 구매팀을 핵심 타깃으로 정의</li><li>고객사별 구매 판단에 바로 쓰는 맞춤 인사이트 리포트 제작</li></ul></div>
+      <div class="area"><h4>고객군별 맞춤 콘텐츠 캠페인</h4><ul><li>고객군별 뉴스레터·랜딩페이지와 맞춤 이메일 캠페인 운영</li><li>응답률 <b>46%</b>, 상담 전환 <b>15건</b></li></ul></div>
+      <div class="area"><h4>구매 전환·마케팅 자동화</h4><ul><li>핵심 고객사 구매 전환으로 <b>2억 원</b> 규모 신규 거래에 기여</li><li>HubSpot 이메일 자동화 워크플로 정비</li></ul></div>
+    </div>
+  </div>
+
+  <div class="exp">
+    <div class="co"><small>2025.03 – 2025.05 · 3개월</small><h3>신상마켓(딜리셔스)</h3><p class="role">글로벌 사업개발</p><p class="ctx">한국 패션 도매 플랫폼의 해외 시장 확장을 맡아, 시장 리서치와 반응 검증부터 현지 고객 확보, 구매 전환 병목 진단까지 신규 시장 진입의 초기 단계를 경험했습니다.</p><span class="tag">인턴</span></div>
+    <div class="areas">
+      <div class="area"><h4>유럽 시장 진입 리서치·반응 검증</h4><ul><li>동유럽 마켓플레이스와 현지 트렌드(애슬레저·이지웨어) 분석으로 GTM 방향 수립</li><li>참여형 소재 기획·메타 광고 파일럿 A/B 테스트, CTR <b>18.26%</b> (기존 북미 소재 약 15%)</li></ul></div>
+      <div class="area"><h4>현지 신규 고객 확보</h4><ul><li>해외 유학생·패션 셀러 대상 3개월 서포터즈 프로그램 기획 및 초기 1개월 운영</li><li>오프라인 오리엔테이션, 한·영문 가이드 제작, 베트남 신규 고객 <b>20명</b> (KPI 200%)</li></ul></div>
+      <div class="area"><h4>구매 전환 병목 진단</h4><ul><li>인도 미주문 유저 <b>584명</b> 설문과 현지 셀러 미팅으로 운임비·사이즈 불확실성을 구매 장벽으로 도출</li><li>물류비 리워드 서비스 제안</li></ul><a class="go" href="#p8">Project 08 →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 NUMBERS -->
+<section id="numbers" class="sec dark">
+  <div class="chapter"><span class="no">03</span><div><p class="en">Numbers</p><h2>핵심 숫자</h2><p>여섯 개의 숫자로 보는 성과</p></div></div>
+  <div class="nums">
+    <div class="num"><b class="p">2.5<small>배</small></b><h4>펫 동반 기획전 전환율</h4><p>1.5% → 3.8% (+2.3%p), 검색 트렌드로 찾은 국내사업부 최초 테마 기획전</p></div>
+    <div class="num"><b>1.2<small>억 원</small></b><h4>판매 0원 리조트 거래액</h4><p>리뷰에서 찾은 4인 가족·연박 패키지, 확정 거래액 기준</p></div>
+    <div class="num"><b>+598%</b><h4>충청권 매출 성장</h4><p>공급 부족 권역 직계약 확보 (수도권 +328%, 26년 3Q 누적)</p></div>
+    <div class="num"><b class="p">+57%</b><h4>5성급 호텔 주문 건수</h4><p>쿠폰 스킴 재구성, 직전 캠페인 130 → 204건</p></div>
+    <div class="num"><b>30%</b><h4>사입 객실 최대 마진</h4><p>재고 사입과 경쟁사 매진일 가격 조정 (2026.11~ 진행 중)</p></div>
+    <div class="num"><b class="p">2h → 10m</b><h4>성과 분석 시간</h4><p>성과 리포트 웹앱 직접 구축, 주 15시간 이상 절감</p></div>
+  </div>
+</section>
+
+<!-- 04 PROJECTS -->
+<section id="projects" class="sec" style="padding-bottom:calc(var(--gap) * .5)">
+  <span class="glow g-l" style="top:0"></span>
+  <div class="chapter" style="margin-bottom:0"><span class="no">04</span><div><p class="en">Projects</p><h2>프로젝트</h2><p>이력서 한 줄 뒤에 있었던 배경과 실행, 그리고 결과입니다. 경력기술서의 프로젝트를 이미지·수치와 함께 풀었습니다.</p></div></div>
+</section>
+
+<section id="p1" class="sec gray">
+  <div class="proj">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">01</span></p>
+      <p class="pco">마이리얼트립 · 수요 데이터 기반 상품 기획 · 2026.03</p>
+      <h3 class="ptitle">검색 트렌드로 찾은 펫 동반 수요, 국내사업부 최초 테마 기획전</h3>
+      <p class="lead">가족 중심으로 팔리던 국내숙소에서, 검색 트렌드로 펫 동반 숙소 수요가 늘고 있는 것을 확인했습니다. 적은 예산으로 새 고객을 데려오기 위해 외부 브랜드와 손잡았습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>펫 어메니티 브랜드와 바터 제휴(상품 약 100개, 브랜드 앰배서더 인플루언서 협업, 제휴사 CRM 발송 지원 확보), 펫 동반 인기 숙소와 신규 숙소를 조합해 상품군 구성, 기획전 페이지와 마케팅 소재 기획·제작</p>
+        <p class="res"><span class="k">RESULT</span>기획전 전환율 1.5% → 3.8%(+2.3%p, 2.5배), 펫 타깃 CRM 소재 CTR 15%, 신규 고객 유입 5%(통상 프로모션 2% 대비 2.5배) · 추가 마케팅 비용 없이 제휴 브랜드의 상품·채널 활용</p>
+      </div>
+      <a class="ext" href="https://www.myrealtrip.com/promotions/staywith_pet" target="_blank" rel="noopener">기획전 페이지 보기 →</a>
+    </div>
+    <div class="side c2">
+      <div class="shot"><img src="./pet_promo.png" alt="펫 동반 기획전 페이지: 3/23 세계 강아지의 날 기념 댕댕이랑 체크인, 단독 특가·쿠폰·어메니티 증정, 트러스티푸드 제휴"></div>
+      <div class="statcard">
+      <div class="row"><div><small>펫 동반 기획전 · 1.5% → 3.8%</small><h5>전환율 (+2.3%p)</h5></div><b class="p">2.5<small>배</small></b></div>
+      <div class="row"><div><small>펫 타깃 CRM 소재</small><h5>CTR</h5></div><b>15%</b></div>
+      <div class="row"><div><small>통상 프로모션 2% 대비</small><h5>신규 고객 유입</h5></div><b>5%</b></div>
+      <div class="row"><div><small>제휴 브랜드 상품·채널 활용</small><h5>추가 마케팅 비용</h5></div><b>0<small>원</small></b></div>
+      <p class="src">2026.03.16 – 03.22 · 마케팅팀, 외부 제휴 브랜드 협업</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="p2" class="sec">
+  <div class="proj flip">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">02</span></p>
+      <p class="pco">마이리얼트립 · 수요 데이터 기반 상품 기획 · 2026.04</p>
+      <h3 class="ptitle">리뷰에서 찾은 4인 가족·연박 수요로 판매 0원 리조트 살리기</h3>
+      <p class="lead">판매가 없던 여수 패밀리 리조트의 여름 성수기 매출을 만들어야 했습니다. 고객이 실제로 무엇을, 몇 명이, 며칠 묵으려고 사는지 타 채널 리뷰에서 먼저 확인했습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>타 채널 리뷰를 자동 크롤링·필터링해 구매 상품·리뷰 키워드·예약 인원 데이터 수집, 4인 가족 단위와 연박·장박 수요를 확인해 부대시설 티켓 포함 4인 패키지·장박 패키지·연박 구매 혜택으로 상품화, 인플루언서 독점 판매로 출시</p>
+        <p class="res"><span class="k">RESULT</span>프로모션 전 판매 0원 → 확정 거래액 1억 2천만 원 · 인플루언서 장기 협업 기반 마련</p>
+      </div>
+    </div>
+    <div class="statcard">
+      <div class="row"><div><small>프로모션 전</small><h5>판매액</h5></div><b>0<small>원</small></b></div>
+      <div class="row"><div><small>리뷰 기반 신규 상품 출시 후</small><h5>확정 거래액</h5></div><b class="p">1.2<small>억 원</small></b></div>
+      <div class="row"><div><small>리뷰에서 찾은 수요</small><h5>4인 패키지 · 장박 패키지 · 연박 혜택</h5></div><b>3<small>종</small></b></div>
+      <p class="src">2026.04.16 – 04.22 · 마케팅팀, 인플루언서 협업</p>
+    </div>
+  </div>
+</section>
+
+<section id="p3" class="sec gray">
+  <div class="proj">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">03</span></p>
+      <p class="pco">마이리얼트립 · 서울 5성급 호텔 시즌 프로모션 · 2026.07</p>
+      <h3 class="ptitle">쿠폰이 5개여도 안 팔리던 프로모션, 구매 흐름부터 다시 설계</h3>
+      <p class="lead">노출 최저가가 직전 프로모션보다 30만 원 이상 오르면서, 쿠폰 스킴이 5가지나 있었는데도 구매 전환이 일어나지 않았습니다. 가장 낮은 가격 구간은 구매가 0건이었습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>전환이 없는 가격 구간을 진단해 쿠폰 스킴별 수량을 호텔과 재조정, 쿠폰이 자동 발급·자동 적용되도록 바꿔 구매 전 단계 1개 제거, 쿠폰 혜택을 강조한 콘텐츠를 기획·제작하고 DA·CRM 소재 교체</p>
+        <p class="res"><span class="k">RESULT</span>직전 캠페인 대비 주문 +57%(130 → 204건), 상위 객실 구매가 늘며 ADR(프로모션 객단가) +18%(85만 → 100만 원)</p>
+      </div>
+    </div>
+    <div class="shots c2">
+      <div class="shot"><img src="./7d7cf437dd5a659fb46df4f065589739.png" alt="프로모션 페이지: 결제 금액별 선착순 할인 쿠폰 3단계"></div>
+      <div class="shot"><img src="./83ee557e1ffd83bc33da247a5c662bb7.png" alt="상품별 주문 수와 ADR 비교 대시보드"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p4" class="sec">
+  <div class="proj flip">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">04</span></p>
+      <p class="pco">마이리얼트립 · 재고·가격 · 2026.11 – 진행 중</p>
+      <h3 class="ptitle">수요 예측 기반 객실 재고 사입과 경쟁사 가격 대응</h3>
+      <p class="lead">경쟁사의 가격 인하 정책에 대응하기 위해, 판매 데이터로 수요를 예측해 객실 재고를 미리 확보하고 경쟁사 가격에 맞춰 판매가를 조정하는 구조를 만들고 있습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>수요 예측으로 사입 대상 숙소·객실을 선정해 1,500만 원 사입, 경쟁 채널의 가격·매진 현황에 맞춰 판매가 자동 조정, 정산 유관부서와 사입 객실 정산 프로세스를 새로 구축하고 마케팅팀과 판매 활성화 프로모션 운영</p>
+        <p class="res"><span class="k">RESULT</span>경쟁사 매진 일자에 맞춘 판매가 조정으로 사입 객실 최대 30% 마진 확보 (진행 중)</p>
+      </div>
+    </div>
+    <div class="shots"><div class="shot"><img src="./24a60381774feb41c002dc0aec3a312c.png" alt="재고 사입 판매 현황과 경쟁 채널 최저가 비교 자동화 시트"></div></div>
+  </div>
+</section>
+
+<section id="p5" class="sec gray">
+  <div class="proj">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">05</span></p>
+      <p class="pco">마이리얼트립 · 새 판매 채널</p>
+      <h3 class="ptitle">마이리얼트립 첫 인플루언서 공동구매</h3>
+      <p class="lead">숙박세일페스타와 연계해, 인지도가 낮은 브랜드 리조트의 판매를 키워야 했습니다. 공동구매 선례가 없었고, 주말 재고도 없는 상황이었습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>투숙까지의 기간을 줄이기 위해 리조트 인근 지역 팔로워를 가진 인플루언서 발굴, 선례가 없는 상황에서 리조트 파트너를 설득해 판매 조건 조율, 주중 수요를 공략하는 상품과 전용 쿠폰 구조 설계</p>
+        <p class="res"><span class="k">RESULT</span>주말 재고 없이 주중 수요만으로 확정 거래액 1억 6,401만 원(GMV 목표 대비 458.8%) · 앵콜 공동구매 재진행 · 이후 공동구매 프로모션의 기준이 되는 새 판매 채널로 정착</p>
+      </div>
+    </div>
+    <div class="shots c2">
+      <div class="shot"><img src="./d69e216e7f281494790d0367c6881d23.png" alt="인플루언서 공동구매 콘텐츠 썸네일: 리조트 전경과 패키지 가격 문구"></div>
+      <div class="shot"><img src="./64ad9a309108cc83877899b1cf7f881d.png" alt="공동구매 성과 대시보드: GMV 목표 대비 458.8%, 확정 CGMV 1억 6,401만 원"></div>
+    </div>
+  </div>
+</section>
+
+<section id="p6" class="sec">
+  <div class="proj flip">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">06</span></p>
+      <p class="pco">마이리얼트립 · 콘셉트 프로모션·콘텐츠 · 2026.07</p>
+      <h3 class="ptitle">"요즘 육아 잘하는 집은 북캉스 간다", 가족 고객 콘셉트 프로모션</h3>
+      <p class="lead">가족 고객 비중이 높은 서울 프리미엄 리조트의 주 고객층(아이 동반 가족)과 시설 특성을 분석해, 육아 가족을 겨냥한 '북캉스' 콘셉트로 프로모션과 콘텐츠를 기획했습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>'요즘 육아 잘하는 집은 북캉스 간다'는 메시지로 콘셉트와 프로모션 기획, 마이리얼트립 공식 SNS 콘텐츠 기획·제작, 마케팅팀 협업</p>
+        <p class="res"><span class="k">RESULT</span>단기 매출 7,000만 원 · 공식 콘텐츠 조회 17만 회(171,019), 반응 3,434건(댓글 1,500개·저장 996회·공유 220회)</p>
+      </div>
+      <a class="ext" href="https://www.instagram.com/p/DaW8OluD0KR/" target="_blank" rel="noopener">인스타그램 게시물 보기 →</a>
+    </div>
+    <div class="side">
+      <div class="shot"><img src="./bookcance_sns.png" alt="마이리얼트립 공식 인스타그램 북캉스 게시물: 요즘 육아 잘하는 집은 북캉스 간대, 길벗어린이 그림책 증정 이벤트"></div>
+      <div class="statcard">
+      <div class="row"><div><small>프로모션 기간 1주</small><h5>단기 매출</h5></div><b class="p">7,000<small>만 원</small></b></div>
+      <div class="row"><div><small>마이리얼트립 공식 SNS</small><h5>콘텐츠 조회</h5></div><b>17<small>만 회</small></b></div>
+      <div class="row"><div><small>댓글 1,500 · 저장 996 · 공유 220</small><h5>반응</h5></div><b>3,434<small>건</small></b></div>
+      <p class="src">2026.07.02 – 07.08 · 공식 콘텐츠 게시 07.04</p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="p7" class="sec gray">
+  <div class="proj">
+    <div class="txt">
+      <p class="pnum">Project <span class="out">07</span></p>
+      <p class="pco">마이리얼트립 · 성과 측정 자동화 · 2026.02 – 진행 중</p>
+      <h3 class="ptitle">프로모션 성과 리포트 자동화와 가격 모니터링 체계</h3>
+      <p class="lead">흩어진 성과 데이터를 하나의 기준으로 정리하고 반복 업무를 자동화해, 프로모션 회고와 시장 대응 속도를 높였습니다. 기획부터 개발까지 혼자 진행했습니다.</p>
+      <div class="dl">
+        <p><span class="k">ACTION</span>Redash 대시보드 쿼리를 재구성해 프로모션 성과 지표 표준화, Node.js와 Redash API로 성과 리포트를 자동 생성하는 웹앱 개발·배포, 경쟁 채널의 가격·매진 현황을 자동 수집하는 모니터링 체계 구축</p>
+        <p class="res"><span class="k">RESULT</span>프로모션 분석 2시간 → 10분, 주 15시간 이상 절감 · 회고 결과를 다음 프로모션에 바로 반영, 가격 대응 리드타임 단축</p>
+      </div>
+    </div>
+    <div class="shots c2">
+      <div><div class="shot"><img src="./1cfdbfab4e2b000998824b73c62aafd0.png" alt="리포트 자동화 툴 화면: 기본 정보 입력, 파일 업로드, AI 분석, 다운로드 4단계"></div><p class="cap"><b>① 자동화 툴</b> · 원본 데이터 업로드 → 분석 → 엑셀·대시보드 자동 생성</p></div>
+      <div><div class="shot"><img src="./15efdfe3fdf98f72faba3014bd215f9b.png" alt="자동 생성된 기획전 성과 대시보드"></div><p class="cap"><b>② 결과물</b> · 자동 생성된 HTML 성과 대시보드</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="p8" class="sec">
+  <div class="head-row">
+    <div><p class="pnum">Project <span class="out">08</span></p><p class="pco">신상마켓(딜리셔스) · 해외 시장 진입 · 2025.03 – 05</p><h3 class="ptitle" style="margin-bottom:0">국가별 시장 진입 설계</h3></div>
+    <p class="note">기존 북미·영국 외 신규 해외 시장으로 확장하기 위해, 국가마다 고객과 채널이 다르다는 전제에서 작은 테스트로 반응을 확인하고 확장하는 방식으로 진출을 지원했습니다.</p>
+  </div>
+  <div class="markets">
+    <div class="mk"><div class="shot"><img src="./558ddcf4ae3c0e06206bc7347ea2b93f.jpg" alt="인스타그램 참여형 캠페인 기획안: 시즌·데이팅 상황별 스타일 투표와 리포스트 유도 문구"></div><h4>EU · 메타 광고 CTR 18.26%</h4><p>동유럽 주요 마켓플레이스의 판매 카테고리·스타일과 현지 트렌드(애슬레저·이지웨어)를 분석해 GTM 방향 수립, 트렌드 인사이트를 반영한 참여형 소재를 기획·제작하고 A/B 테스트로 반응 검증 (기존 북미 소재 약 15% 대비)</p></div>
+    <div class="mk"><div class="shot"><img src="./84065ef268c7918d5f5bae657fa764f0.png" alt="Sinsang Linkers 오리엔테이션 자료: 온보딩, 서포터·커넥터 역할, 커뮤니케이션 채널, 회사 소개 슬라이드"></div><h4>베트남 · 신규 고객 20명 (KPI 200%)</h4><p>해외 유학생·패션 셀러 대상 3개월 글로벌 서포터즈 프로그램 'Sinsang Linkers'를 기획하고 초기 1개월을 운영. KPI(신규 고객 10명 이상, 국가별 트렌드·아이템 발굴) 설정, 모집과 오프라인 오리엔테이션 진행, 한·영문 활동 가이드 제작으로 18명 온보딩. 인턴 종료 후 인수인계해 프로그램 지속</p><a href="https://www.prnewswire.com/news-releases/sinsang-market-launches-sinsang-linkers-global-ambassador-program-to-accelerate-worldwide-expansion-302457570.html" target="_blank" rel="noopener">런칭 보도자료 보기 →</a></div>
+    <div class="mk"><div class="shot"><img src="./2c2d83eb25a90e275a7f01f1f9d4fdf1.jpg" alt="인도 미주문 유저 대상 힌디어·영어 설문 폼과 현지 리셀러 인터뷰 대화 화면"></div><h4>인도 · 구매 장벽 2가지 도출</h4><p>"가입은 많고 주문은 없는" 병목을 미주문 유저 584명 힌디어·영어 설문과 현지 셀러 미팅으로 진단, 높은 운임비와 사이즈 불확실성을 핵심 구매 장벽으로 도출해 물류비 리워드 서비스 제안</p></div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="sec gray tight">
+  <div class="tools">
+    <div><p class="lbl">Tools</p><p>Claude Code · App Script · Excel · Tableau · Figma · Notion · Slack · Capcut</p></div>
+    <div><p class="lbl">Languages</p><p>영어 비즈니스 (TOEIC 925)<br>일본어 일상 회화</p></div>
+    <div><p class="lbl">Certificates</p><p>Amazon Sponsored Ads 기초 교육 수료 · 국제무역사 1급 · Google Analytics · HubSpot Inbound Marketing · MOS Excel Expert</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="sec">
+  <span class="glow g-r" style="bottom:-200px"></span><span class="glow g-l" style="bottom:-240px;opacity:.6"></span>
+  <div class="contact-grid">
+    <div><p class="lbl">Contact</p><p class="thanks" style="margin-top:18px">Thank you<span class="spark">✦</span></p><p style="font-size:16px;color:var(--sub);margin-top:16px">읽어주셔서 감사합니다.</p></div>
+    <div class="contact-list">
+      <a href="mailto:sulimyu@gmail.com"><span>EMAIL</span>sulimyu@gmail.com</a>
+      <div><span>PHONE</span>010-5349-5660</div>
+      <a href="https://www.linkedin.com/in/soorimmbiz/" target="_blank" rel="noopener"><span>LINKEDIN</span>linkedin.com/in/soorimmbiz</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><span>© 2026 SOORIM YU</span><span>WORKFOLIO</span></footer>
+</body>
+</html>
